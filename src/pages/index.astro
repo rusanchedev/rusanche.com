@@ -61,6 +61,8 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 .js .traza{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .3s)}
 .js .etapa.visible .traza{clip-path:inset(0 0 0 0)}
 @media (max-width:899px){
+  /* Portada: cuando la foto baja a su propia fila, centrarla sobre el texto */
+  #inicio .foto{margin-inline:auto}
   .circuito{grid-template-columns:1fr;gap:32px}
   .etapa{padding-left:44px}
   .pad{position:absolute;left:0;top:0}
