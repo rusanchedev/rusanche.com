@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">
+  <title>Esquema orientativo del manos libres para emisora CB con PIC16F84A</title>
+  <rect width="640" height="320" fill="#0D141B"/>
+  <!-- Cables -->
+  <g fill="none" stroke="#6B7C8C" stroke-width="1.5" stroke-linejoin="round">
+    <!-- +12V, diodo y 7805 -->
+    <path d="M30 30H62M84 30H110"/>
+    <!-- Raíl +5V -->
+    <path d="M160 30H300"/>
+    <!-- VDD -->
+    <path d="M300 30V60"/>
+    <!-- R1 a MCLR -->
+    <path d="M200 30V45M200 75V90H240"/>
+    <!-- Cristal y condensadores -->
+    <path d="M240 130H120V196M120 214V290"/>
+    <path d="M240 160H150V226M150 244V290"/>
+    <path d="M195 130V137M195 153V160"/>
+    <!-- VSS -->
+    <path d="M240 210H220V290"/>
+    <!-- GND del 7805 -->
+    <path d="M135 45V290"/>
+    <!-- Raíl GND -->
+    <path d="M120 290H560"/>
+    <!-- RB0 al pulsador -->
+    <path d="M360 90H560V164M560 200V290"/>
+    <!-- RB1, R2 y Q1 -->
+    <path d="M360 150H395M435 150H470"/>
+    <path d="M471 146L486 136V120H528"/>
+    <path d="M471 154L486 164V290"/>
+    <!-- RB2, R3 y LED -->
+    <path d="M360 210H395M435 210H450V232M450 246V290"/>
+  </g>
+  <!-- Uniones -->
+  <g fill="#9FB0C0">
+    <circle cx="200" cy="30" r="2.5"/><circle cx="195" cy="130" r="2.5"/><circle cx="195" cy="160" r="2.5"/>
+    <circle cx="135" cy="290" r="2.5"/><circle cx="150" cy="290" r="2.5"/><circle cx="220" cy="290" r="2.5"/>
+    <circle cx="450" cy="290" r="2.5"/><circle cx="486" cy="290" r="2.5"/>
+  </g>
+  <!-- Componentes -->
+  <g fill="none" stroke="#3FD5E8" stroke-width="1.6" stroke-linejoin="round">
+    <!-- D1 -->
+    <path d="M62 23V37L80 30Z M80 23V37"/>
+    <!-- U2 7805 -->
+    <rect x="110" y="15" width="50" height="30" rx="2" fill="#111922"/>
+    <!-- R1 -->
+    <rect x="194" y="45" width="12" height="30" fill="#111922"/>
+    <!-- X1 -->
+    <path d="M187 137H203M187 153H203"/><rect x="189" y="140" width="12" height="10" fill="#111922"/>
+    <!-- C3 / C4 -->
+    <path d="M112 196H128M112 202H128 M142 226H158M142 232H158"/>
+    <path d="M120 202V214 M150 232V244"/>
+    <!-- U1 -->
+    <rect x="240" y="60" width="120" height="170" rx="3" fill="#111922"/>
+    <!-- R2 / R3 -->
+    <rect x="395" y="145" width="40" height="10" fill="#111922"/>
+    <rect x="395" y="205" width="40" height="10" fill="#111922"/>
+    <!-- Q1 -->
+    <circle cx="480" cy="150" r="17" fill="#111922"/>
+    <path d="M470 140V160 M470 150H470"/>
+    <path d="M471 146L486 136 M471 154L486 164"/>
+    <path d="M481 158L486 164L478 163" fill="#3FD5E8"/>
+    <!-- LED1 -->
+    <path d="M442 232H458L450 246Z M442 246H458" fill="#111922"/>
+    <path d="M460 234L468 228M462 240L470 234" stroke-width="1.2"/>
+    <!-- SW1 pulsador -->
+    <circle cx="560" cy="167" r="3"/><circle cx="560" cy="197" r="3"/>
+    <path d="M568 164V200 M568 182H582"/>
+    <!-- Borne PTT -->
+    <circle cx="531" cy="120" r="4"/>
+  </g>
+  <!-- Textos -->
+  <g fill="#9FB0C0">
+    <text x="8" y="22">+12V</text>
+    <text x="56" y="52">D1 1N4007</text>
+    <text x="135" y="34" text-anchor="middle" fill="#3FD5E8">7805</text>
+    <text x="165" y="22">+5V</text>
+    <text x="208" y="64">R1</text><text x="208" y="76">10k</text>
+    <text x="207" y="146">X1</text><text x="207" y="157">4 MHz</text>
+    <text x="96" y="194">22p</text><text x="160" y="240">22p</text>
+    <text x="300" y="52" text-anchor="middle" fill="#E6EDF3">U1 PIC16F84A</text>
+    <text x="398" y="140">R2 4k7</text>
+    <text x="398" y="200">R3 330</text>
+    <text x="500" y="186">Q1</text><text x="500" y="198">BC547</text>
+    <text x="440" y="262" text-anchor="end">LED1 TX</text>
+    <text x="538" y="112">PTT</text>
+    <text x="586" y="186">SW1</text>
+    <text x="586" y="198" font-size="9">volante</text>
+    <text x="566" y="294">GND</text>
+  </g>
+  <!-- Pines del PIC -->
+  <g fill="#B5C2CF" font-size="9">
+    <text x="246" y="93">MCLR</text><text x="246" y="133">OSC1</text><text x="246" y="163">OSC2</text><text x="246" y="213">VSS</text>
+    <text x="300" y="73" text-anchor="middle">VDD</text>
+    <text x="354" y="93" text-anchor="end">RB0</text><text x="354" y="153" text-anchor="end">RB1</text><text x="354" y="213" text-anchor="end">RB2</text>
+  </g>
+  <text x="8" y="312" fill="#4A6070" font-size="9">esquema orientativo · manos libres CB · rusanche.com</text>
+</svg>

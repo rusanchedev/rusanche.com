@@ -77,6 +77,23 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
   mix-blend-mode:screen;animation:barrido 10s cubic-bezier(.45,0,.25,1) infinite}
 .fondo > :not(.onda){position:relative;z-index:1}
 
+/* Galería del manos libres (esquema · placa · código) */
+.galeria-vista{height:240px;border-radius:6px;background:#0D141B;border:1px solid #2A3A48;overflow:hidden}
+.galeria-vista figure{margin:0;height:100%}
+.js .galeria-vista figure:not(.activa){display:none}
+.galeria-vista a{display:block;height:100%}
+.galeria-vista img{display:block;width:100%;height:100%;object-fit:contain}
+.galeria-vista pre{margin:0;height:100%;box-sizing:border-box;overflow:auto;padding:12px 14px;font:12px/1.5 'JetBrains Mono',monospace;color:#B5C2CF;tab-size:8}
+.galeria-vista .c{color:#5D7383}.galeria-vista .m{color:#3FD5E8}.galeria-vista .d{color:#C9A15A}.galeria-vista .l{color:#E6EDF3;font-weight:600}
+.galeria-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.galeria-tabs{display:flex;gap:6px}
+.galeria-tabs button,.galeria-descarga{padding:5px 12px;border:1px solid #2A3A48;border-radius:99px;background:none;color:#9FB0C0;font:12px 'JetBrains Mono',monospace;cursor:pointer}
+.galeria-tabs button[aria-selected="true"]{border-color:#3FD5E8;color:#3FD5E8}
+.galeria-tabs button:hover,.galeria-descarga:hover{color:#8BE9F4;border-color:#1F7A88}
+.galeria-tabs button:focus-visible,.galeria-descarga:focus-visible{outline:2px solid #3FD5E8;outline-offset:2px}
+.galeria-nota{margin:8px 0 0;font:11px 'JetBrains Mono',monospace;color:#4F6575}
+html:not(.js) .galeria-tabs{display:none}
+
 /* Tarjetas: se elevan al pasar el ratón */
 .tarjeta{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .tarjeta:hover{transform:translateY(-4px);border-color:#2A4A58 !important;box-shadow:0 12px 32px #00000055}
@@ -97,6 +114,15 @@ addEventListener('DOMContentLoaded',function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.15});
   els.forEach(function(e){io.observe(e)});
+});
+addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('[data-galeria]').forEach(function(g){
+    var tabs=g.querySelectorAll('[role=tab]');
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);
+        document.getElementById(o.getAttribute('aria-controls')).classList.toggle('activa',on)});
+    })});
+  });
 });
 </script>
 <style>
@@ -215,14 +241,79 @@ addEventListener('DOMContentLoaded',function(){
 <h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Proyectos destacados</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
 <article class="tarjeta revelar" style="--d: 0s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="height: 180px; border-radius: 6px; background: #0D141B; border: 1px dashed #2A3A48; display: flex; align-items: center; justify-content: center; color: #6B7C8C; font-family: 'JetBrains Mono', monospace; font-size: 13px">// capturas próximamente</div>
+<div style="height: 240px; border-radius: 6px; background: #0D141B; border: 1px dashed #2A3A48; display: flex; align-items: center; justify-content: center; color: #6B7C8C; font-family: 'JetBrains Mono', monospace; font-size: 13px">// capturas próximamente</div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">Android · Kotlin</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Proxmox IT</h3>
 <p style="margin: 0; color: #B5C2CF; line-height: 1.6">App para gestionar mi servidor Proxmox desde el móvil: máquinas virtuales, contenedores y estado del nodo, en el bolsillo.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9FB0C0"><span style="padding: 4px 10px; border: 1px solid #2A3A48; border-radius: 99px">Kotlin</span><span style="padding: 4px 10px; border: 1px solid #2A3A48; border-radius: 99px">API Proxmox</span><span style="padding: 4px 10px; border: 1px solid #2A3A48; border-radius: 99px">Próximamente en Play Store</span></div>
 </article>
 <article class="tarjeta revelar" style="--d: 0.15s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="height: 180px; border-radius: 6px; background: #0D141B; border: 1px dashed #2A3A48; display: flex; align-items: center; justify-content: center; color: #6B7C8C; font-family: 'JetBrains Mono', monospace; font-size: 13px">// esquema próximamente</div>
+<div class="galeria" data-galeria>
+<div class="galeria-vista">
+<figure class="activa" id="cb-esquema" role="tabpanel"><a href="/cb/esquema.svg" target="_blank" rel="noopener"><img src="/cb/esquema.svg" alt="Esquema orientativo: PIC16F84A alimentado por un 7805 desde los 12 V del vehículo, pulsador del volante en RB0, transistor BC547 en RB1 que activa el PTT y LED de transmisión en RB2" loading="lazy"></a></figure>
+<figure id="cb-placa" role="tabpanel"><a href="/cb/placa.svg" target="_blank" rel="noopener"><img src="/cb/placa.svg" alt="Placa orientativa de dos caras con el PIC16F84A, el regulador 7805, el cristal, el transistor, el LED y las bornas de alimentación y PTT" loading="lazy"></a></figure>
+<figure id="cb-codigo" role="tabpanel"><pre aria-label="Código en ensamblador del manos libres"><code><span class="c">; ------------------------------------------------------------</span>
+<span class="c">;  Manos libres para emisora CB  ·  PIC16F84A a 4 MHz</span>
+<span class="c">;  rusanche.com  ·  código de ejemplo</span>
+<span class="c">;</span>
+<span class="c">;  RB0  &lt;- pulsador del volante (a masa, pull-up interno)</span>
+<span class="c">;  RB1  -&gt; PTT de la emisora (BC547 a masa)</span>
+<span class="c">;  RB2  -&gt; LED de transmisión</span>
+<span class="c">;</span>
+<span class="c">;  Una pulsación empieza a transmitir y otra la detiene.</span>
+<span class="c">; ------------------------------------------------------------</span>
+        <span class="d">LIST</span>    P=16F84A
+        <span class="d">#include</span> &lt;P16F84A.INC&gt;
+        <span class="d">__CONFIG</span> _XT_OSC &amp; _WDT_OFF &amp; _PWRTE_ON &amp; _CP_OFF
+
+        <span class="d">CBLOCK</span>  0x0C
+        <span class="m">cnt1</span>
+        <span class="m">cnt2</span>
+        <span class="d">ENDC</span>
+
+        <span class="d">ORG</span>     0x000
+<span class="l">inicio</span>  <span class="m">bsf</span>     STATUS, RP0         <span class="c">; banco 1</span>
+        <span class="m">movlw</span>   b'00000001'         <span class="c">; RB0 entrada, resto salidas</span>
+        <span class="m">movwf</span>   TRISB
+        <span class="m">bcf</span>     OPTION_REG, NOT_RBPU <span class="c">; activa pull-ups del puerto B</span>
+        <span class="m">bcf</span>     STATUS, RP0         <span class="c">; banco 0</span>
+        <span class="m">clrf</span>    PORTB               <span class="c">; PTT y LED apagados</span>
+
+<span class="l">espera</span>  <span class="m">btfsc</span>   PORTB, 0            <span class="c">; ¿pulsador apretado? (activo a nivel bajo)</span>
+        <span class="m">goto</span>    espera
+        <span class="m">call</span>    rebote              <span class="c">; antirrebote de 20 ms</span>
+        <span class="m">btfsc</span>   PORTB, 0            <span class="c">; ¿sigue apretado?</span>
+        <span class="m">goto</span>    espera
+
+        <span class="m">movlw</span>   b'00000110'         <span class="c">; conmuta PTT (RB1) y LED (RB2)</span>
+        <span class="m">xorwf</span>   PORTB, F
+
+<span class="l">suelta</span>  <span class="m">btfss</span>   PORTB, 0            <span class="c">; espera a que se suelte</span>
+        <span class="m">goto</span>    suelta
+        <span class="m">call</span>    rebote
+        <span class="m">goto</span>    espera
+
+<span class="c">; Retardo de ~20 ms a 4 MHz (1 µs por instrucción)</span>
+<span class="l">rebote</span>  <span class="m">movlw</span>   d'26'
+        <span class="m">movwf</span>   cnt1
+<span class="l">bucle1</span>  <span class="m">movlw</span>   d'255'
+        <span class="m">movwf</span>   cnt2
+<span class="l">bucle2</span>  <span class="m">decfsz</span>  cnt2, F
+        <span class="m">goto</span>    bucle2
+        <span class="m">decfsz</span>  cnt1, F
+        <span class="m">goto</span>    bucle1
+        <span class="m">return</span>
+
+        <span class="d">END</span></code></pre></figure>
+</div>
+<div class="galeria-pie">
+<div class="galeria-tabs" role="tablist" aria-label="Vistas del manos libres">
+<button type="button" role="tab" aria-selected="true" aria-controls="cb-esquema">esquema</button><button type="button" role="tab" aria-selected="false" aria-controls="cb-placa">placa</button><button type="button" role="tab" aria-selected="false" aria-controls="cb-codigo">código</button>
+</div>
+<a class="galeria-descarga" href="/cb/manos-libres-cb.asm" download>.asm ↓</a>
+</div>
+<p class="galeria-nota">// ilustración orientativa · el esquema definitivo llegará con el montaje</p>
+</div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">Electrónica · PIC16F84 · ensamblador</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Manos libres para emisora CB</h3>
 <p style="margin: 0; color: #B5C2CF; line-height: 1.6">Pulsador en el volante: una pulsación empieza a transmitir y otra la detiene. Publicaré el esquema completo.</p>
