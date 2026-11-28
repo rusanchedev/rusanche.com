@@ -43,7 +43,7 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 
 /* Trayectoria: pista de circuito impreso (pads, pistas a 45°, vías) */
 @keyframes corriente{from{background-position:100% 0}to{background-position:0 0}}
-.circuito{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;--mask:#0E2A31;--cobre:#1F7A88}
+.circuito{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;--mask:#0E2A31;--cobre:#1F7A88}
 .etapa{position:relative;display:flex;flex-direction:column;gap:12px}
 .etapa h3{margin:0;font-size:18px}
 .etapa p{margin:0;color:#9FB0C0;line-height:1.55;font-size:15px}
@@ -250,12 +250,19 @@ addEventListener('DOMContentLoaded',function(){
 <div class="etapa revelar" style="--d: 0.95s">
 <span class="pad" data-ref="TP4" aria-hidden="true"></span>
 <span class="traza" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg><i class="baja"></i><svg viewBox="0 0 10 10"><path d="M0 10L10 0"/></svg><i></i></span>
+<span class="etq">2004</span>
+<h3>Formación en energías renovables</h3>
+<p>Curso de energías renovables en el IFP Coroso (Ribeira).</p>
+</div>
+<div class="etapa revelar" style="--d: 1.20s">
+<span class="pad" data-ref="TP5" aria-hidden="true"></span>
+<span class="traza" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg><i class="baja"></i><svg viewBox="0 0 10 10"><path d="M0 10L10 0"/></svg><i></i></span>
 <span class="etq">2005</span>
 <h3>Gerente en el sector de la alimentación</h3>
 <p>Mientras, formación en microcontroladores PIC programados en ensamblador.</p>
 </div>
-<div class="etapa revelar" style="--d: 1.20s">
-<span class="pad pad-hoy" data-ref="TP5" aria-hidden="true"></span>
+<div class="etapa revelar" style="--d: 1.45s">
+<span class="pad pad-hoy" data-ref="TP6" aria-hidden="true"></span>
 <span class="etq">2012 → HOY</span>
 <h3>Técnico informático</h3>
 <p>Mantenimiento preventivo, correctivo y evolutivo de los equipos de los centros.</p>
