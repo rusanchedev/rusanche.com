@@ -14,7 +14,63 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#0B1016}
 a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
+
+/* ---- Movimiento ---- */
+@keyframes subir{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes latido{0%{box-shadow:0 0 0 0 #3FD5E8AA}70%,100%{box-shadow:0 0 0 12px #3FD5E800}}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes senal{from{left:-40px}to{left:100%}}
+@keyframes parpadeo{50%{opacity:0}}
+
+/* Portada: entrada escalonada */
+.entrada > *{animation:subir .8s cubic-bezier(.2,.7,.2,1) backwards}
+.entrada > :nth-child(2){animation-delay:.12s}
+.entrada > :nth-child(3){animation-delay:.24s}
+.entrada > :nth-child(4){animation-delay:.36s}
+.cursor{animation:parpadeo 1.1s steps(1) infinite}
+
+/* Foto: anillo que gira como un escáner */
+.foto{animation:subir 1s .3s cubic-bezier(.2,.7,.2,1) backwards}
+.foto::before{content:"";position:absolute;inset:-12px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 65%,#3FD5E8 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
+  animation:girar 6s linear infinite}
+
+/* Aparición al hacer scroll (solo si hay JS, para que nunca quede contenido oculto) */
+.js .revelar{opacity:0}
+.js .revelar.visible{opacity:1;animation:subir .8s var(--d,0s) cubic-bezier(.2,.7,.2,1) backwards}
+
+/* Trayectoria: la pista se traza y una señal la recorre */
+.js .pista{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.js .visible .pista{transform:scaleX(1)}
+.pista{overflow:hidden}
+.pista::after{content:"";position:absolute;top:-3px;width:40px;height:8px;border-radius:4px;
+  background:radial-gradient(closest-side,#3FD5E8,transparent);animation:senal 3.5s 1.6s linear infinite;left:-40px}
+.pulso{animation:latido 2s ease-out infinite}
+
+/* Tarjetas: se elevan al pasar el ratón */
+.tarjeta{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.tarjeta:hover{transform:translateY(-4px);border-color:#2A4A58 !important;box-shadow:0 12px 32px #00000055}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .revelar{opacity:1}
+  .js .pista{transform:none}
+  .tarjeta:hover{transform:none}
+}
 </style>
+<script is:inline>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',function(){
+  var els=document.querySelectorAll('.revelar,.observar');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+});
+</script>
 <style>
 /* Árbol de arquitectura del homelab, dibujado como pistas de placa */
 .arbol{margin:0 0 40px;padding:32px;background:#111922;border:1px solid #1F2C38;border-radius:10px;overflow-x:auto}
@@ -29,6 +85,7 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 /* Vía (pad) donde la pista se une al nodo */
 .arbol ul ul > li > .nodo::before{content:"";position:absolute;left:-10px;top:50%;width:6px;height:6px;margin-top:-4px;border-radius:50%;border:1px solid #3FD5E8;background:#0B1016}
 .nodo{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 14px;border:1px solid #2A3A48;border-radius:6px;background:#0D141B;font-family:'JetBrains Mono',monospace;font-size:14px;color:#E6EDF3;line-height:1.35}
+.nodo{transition:border-color .2s,box-shadow .2s}.nodo:hover{border-color:#3FD5E8;box-shadow:0 0 12px #3FD5E840}
 .nodo em{font-style:normal;font-size:12px;color:#6B7C8C}
 .nodo-ext{border-style:dashed;color:#9FB0C0}
 .nodo-raiz{border-color:#3FD5E8;box-shadow:0 0 12px #3FD5E840;color:#3FD5E8}
@@ -59,8 +116,8 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 </header>
 
 <section id="inicio" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 80px; display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 560px">
-<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 15px">&gt; electrónica · sistemas · automatización</p>
+<div class="entrada" style="flex: 1 1 560px">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 15px">&gt; electrónica · sistemas · automatización<span class="cursor">_</span></p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -0.02em; max-width: 900px">Hola, soy Rubén.<br><span style="color: #6B7C8C">De los circuitos impresos al servidor.</span></h1>
 <p style="margin: 32px 0 0; font-size: 20px; line-height: 1.6; color: #B5C2CF; max-width: 680px">Toda una vida dedicada a la electrónica: del taller de reparación a los microcontroladores PIC, y de ahí a la informática. Hoy me gusta automatizar lo que hago a diario y crear mis propias herramientas para ser más ágil.</p>
 <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px">
@@ -68,14 +125,15 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 <a href="#trayectoria" style="padding: 14px 24px; border: 1px solid #2A3A48; color: #E6EDF3; border-radius: 6px">Mi trayectoria</a>
 </div>
 </div>
-<div style="flex: 0 0 auto; position: relative">
+<div class="foto" style="flex: 0 0 auto; position: relative">
 <img src="/ruben.jpg" alt="Rubén" width="280" height="280" style="width: 280px; height: 280px; border-radius: 50%; object-fit: cover; border: 3px solid #3FD5E8; box-shadow: 0 0 40px #3FD5E840; display: block">
 </div>
 </section>
 
 <section id="enfoque" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 64px">
-<div style="border: 1px solid #1F4A55; border-radius: 10px; background: #0E1820; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3FD5E8; display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3FD5E8; box-shadow: 0 0 10px #3FD5E8"></span>siempre en movimiento</div>
+<div class="revelar" style="border: 1px solid #1F4A55; border-radius: 10px; background: #0E1820; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<img src="/ruben-horizonte.jpg" alt="Rubén mirando al horizonte" width="200" height="226" loading="lazy" style="flex: 0 0 auto; width: 200px; height: 226px; object-fit: cover; border-radius: 10px; border: 1px solid #1F4A55; display: block">
+<div style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3FD5E8; display: flex; align-items: center; gap: 10px"><span class="pulso" style="width: 10px; height: 10px; border-radius: 50%; background: #3FD5E8"></span>siempre en movimiento</div>
 <div style="flex: 1 1 520px">
 <h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.25">Me encanta crear proyectos que resuelven problemas cotidianos.</h2>
 <p style="margin: 0; color: #B5C2CF; line-height: 1.65; font-size: 17px">Cuando algo se repite o se puede hacer mejor, lo convierto en una aplicación. Por eso mis proyectos nunca están terminados: siguen evolucionando con mejoras que me ayudan en el día a día.</p>
@@ -86,34 +144,34 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 <section id="trayectoria" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px">
 <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 14px">01 / trayectoria</p>
 <h2 style="margin: 0 0 48px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Un recorrido en forma de circuito</h2>
-<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
-<div style="position: absolute; top: 11px; left: 12px; right: 12px; height: 2px; background: #1F4A55" aria-hidden="true"></div>
-<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<div class="observar" style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
+<div class="pista" style="position: absolute; top: 11px; left: 12px; right: 12px; height: 2px; background: #1F4A55" aria-hidden="true"></div>
+<div class="revelar" style="--d: 0.20s; position: relative; display: flex; flex-direction: column; gap: 12px">
 <div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8; box-shadow: 0 0 12px #3FD5E880"></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">ORIGEN</span>
 <h3 style="margin: 0; font-size: 18px">Estudios de electrónica</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Electrónica doméstica e industrial. Una afición desde muy pequeño.</p>
 </div>
-<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<div class="revelar" style="--d: 0.45s; position: relative; display: flex; flex-direction: column; gap: 12px">
 <div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8"></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">9 AÑOS</span>
 <h3 style="margin: 0; font-size: 18px">Reparación de audio, vídeo y comunicaciones</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Antenas terrestres y satélite, emisoras CB y radioaficionado en camiones y autobuses, sondas náuticas y car audio.</p>
 </div>
-<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<div class="revelar" style="--d: 0.70s; position: relative; display: flex; flex-direction: column; gap: 12px">
 <div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8"></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">1 AÑO</span>
 <h3 style="margin: 0; font-size: 18px">Venta de material eléctrico</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Trato cercano con el cliente y conocimiento de producto.</p>
 </div>
-<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<div class="revelar" style="--d: 0.95s; position: relative; display: flex; flex-direction: column; gap: 12px">
 <div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8"></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">2005</span>
 <h3 style="margin: 0; font-size: 18px">Mercadona · tienda</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Mientras, formación en microcontroladores PIC programados en ensamblador.</p>
 </div>
-<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 20px; height: 20px; border-radius: 50%; background: #3FD5E8; box-shadow: 0 0 16px #3FD5E8"></div>
+<div class="revelar" style="--d: 1.20s; position: relative; display: flex; flex-direction: column; gap: 12px">
+<div class="pulso" style="width: 20px; height: 20px; border-radius: 50%; background: #3FD5E8"></div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">2012 → HOY</span>
 <h3 style="margin: 0; font-size: 18px">Técnico informático</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Mantenimiento preventivo, correctivo y evolutivo de los equipos de los centros.</p>
@@ -125,14 +183,14 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 14px">02 / proyectos</p>
 <h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Proyectos destacados</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-<article style="background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<article class="tarjeta revelar" style="--d: 0s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <div style="height: 180px; border-radius: 6px; background: #0D141B; border: 1px dashed #2A3A48; display: flex; align-items: center; justify-content: center; color: #6B7C8C; font-family: 'JetBrains Mono', monospace; font-size: 13px">// capturas próximamente</div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">Android · Kotlin</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Proxmox IT</h3>
 <p style="margin: 0; color: #B5C2CF; line-height: 1.6">App para gestionar mi servidor Proxmox desde el móvil: máquinas virtuales, contenedores y estado del nodo, en el bolsillo.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9FB0C0"><span style="padding: 4px 10px; border: 1px solid #2A3A48; border-radius: 99px">Kotlin</span><span style="padding: 4px 10px; border: 1px solid #2A3A48; border-radius: 99px">API Proxmox</span><span style="padding: 4px 10px; border: 1px solid #2A3A48; border-radius: 99px">Próximamente en Play Store</span></div>
 </article>
-<article style="background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<article class="tarjeta revelar" style="--d: 0.15s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <div style="height: 180px; border-radius: 6px; background: #0D141B; border: 1px dashed #2A3A48; display: flex; align-items: center; justify-content: center; color: #6B7C8C; font-family: 'JetBrains Mono', monospace; font-size: 13px">// esquema próximamente</div>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">Electrónica · PIC16F84 · ensamblador</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Manos libres para emisora CB</h3>
@@ -146,7 +204,7 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 14px">03 / homelab</p>
 <h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Mi casa es mi laboratorio</h2>
 <p style="margin: 0 0 40px; color: #B5C2CF; line-height: 1.65; font-size: 17px; max-width: 720px">Una infraestructura montada y mantenida por mí, que voy ampliando poco a poco. Así está organizada; debajo, el detalle de sus cuatro piezas principales.</p>
-<figure class="arbol" aria-labelledby="arbol-titulo">
+<figure class="arbol revelar" aria-labelledby="arbol-titulo">
 <figcaption id="arbol-titulo">arquitectura</figcaption>
 <ul>
 <li><span class="nodo nodo-ext">Internet</span>
@@ -188,25 +246,25 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 </ul>
 </figure>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<article style="background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<article class="tarjeta revelar" style="--d: 0s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">virtualización</span>
 <h3 style="margin: 6px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Proxmox</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">El corazón del laboratorio: un único servidor donde corre todo lo demás.</p></div>
 <div><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7C8C; text-transform: uppercase; letter-spacing: 0.08em">Hardware</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Servidor HP ProLiant Gen9</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Almacenamiento ZFS</li></ul></div><div><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7C8C; text-transform: uppercase; letter-spacing: 0.08em">Estructura</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Red segmentada por VLAN según el tipo de servicio</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Contenedores LXC y Docker</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Proxy inverso con Nginx Proxy Manager</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Cortafuegos dedicado (pfSense)</li></ul></div><div><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7C8C; text-transform: uppercase; letter-spacing: 0.08em">Servicios</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Nextcloud: nube privada</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Immich: galería de fotos</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Jellyfin y gestión de contenido multimedia</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Microservicio propio de avisos por WhatsApp</li></ul></div>
 </article>
-<article style="background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<article class="tarjeta revelar" style="--d: 0.15s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">domótica · red mallada</span>
 <h3 style="margin: 6px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Zigbee</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Red inalámbrica de bajo consumo que conecta los sensores y actuadores de la casa.</p></div>
 <div><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7C8C; text-transform: uppercase; letter-spacing: 0.08em">Estructura</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Coordinador Zigbee conectado a Home Assistant</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Routers Zigbee que amplían la malla</li></ul></div><div><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7C8C; text-transform: uppercase; letter-spacing: 0.08em">Dispositivos</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Sensores repartidos por la casa</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Actuadores para el control de la casa</li></ul></div>
 </article>
-<article style="background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<article class="tarjeta revelar" style="--d: 0s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">automatización</span>
 <h3 style="margin: 6px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Home Assistant</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">El cerebro de la casa: reúne todos los dispositivos y ejecuta las automatizaciones.</p></div>
 <div><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7C8C; text-transform: uppercase; letter-spacing: 0.08em">Integraciones</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Red Zigbee</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Frigate, vía MQTT</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Avisos por WhatsApp</li><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Medidor de consumo eléctrico</li></ul></div><div><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7C8C; text-transform: uppercase; letter-spacing: 0.08em">Ejemplos de automatización</p><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px"><li style="color: #B5C2CF; font-size: 15px; line-height: 1.45; padding-left: 16px; border-left: 2px solid #1F4A55">Aviso al móvil cuando aparece una persona desconocida</li></ul></div>
 </article>
-<article style="background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<article class="tarjeta revelar" style="--d: 0.15s; background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">videovigilancia inteligente</span>
 <h3 style="margin: 6px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Frigate</h3>
 <p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Grabación y detección de personas en tiempo real, procesada en local.</p></div>
@@ -215,7 +273,7 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 </div>
 </section>
 
-<footer id="contacto" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 48px; border-top: 1px solid #1F2C38; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+<footer id="contacto" class="revelar" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 48px; border-top: 1px solid #1F2C38; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
 <div>
 <h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">¿Hablamos?</h2>
 <p style="margin: 0; color: #9FB0C0"><a href="mailto:info@rusanche.com">info@rusanche.com</a> · <a href="https://github.com/rusanche78">github.com/rusanche78</a></p>
