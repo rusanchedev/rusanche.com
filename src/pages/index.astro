@@ -31,8 +31,8 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 
 /* Foto: anillo que gira como un escáner */
 .foto{animation:subir 1s .3s cubic-bezier(.2,.7,.2,1) backwards}
-.foto::before{content:"";position:absolute;inset:-12px;border-radius:50%;
-  background:conic-gradient(from 0deg,transparent 0 65%,#3FD5E8 100%);
+.foto::before{content:"";position:absolute;inset:-9px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 70%,#3FD5E866 100%);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
           mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
   animation:girar 6s linear infinite}
@@ -41,12 +41,32 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 .js .revelar{opacity:0}
 .js .revelar.visible{opacity:1;animation:subir .8s var(--d,0s) cubic-bezier(.2,.7,.2,1) backwards}
 
-/* Trayectoria: la pista se traza y una señal la recorre */
-.js .pista{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
-.js .visible .pista{transform:scaleX(1)}
-.pista{overflow:hidden}
-.pista::after{content:"";position:absolute;top:-3px;width:40px;height:8px;border-radius:4px;
-  background:radial-gradient(closest-side,#3FD5E8,transparent);animation:senal 3.5s 1.6s linear infinite;left:-40px}
+/* Trayectoria: pista de circuito impreso (pads, pistas a 45°, vías) */
+@keyframes corriente{from{background-position:100% 0}to{background-position:0 0}}
+.circuito{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;--mask:#0E2A31;--cobre:#1F7A88}
+.etapa{position:relative;display:flex;flex-direction:column;gap:12px}
+.etapa h3{margin:0;font-size:18px}
+.etapa p{margin:0;color:#9FB0C0;line-height:1.55;font-size:15px}
+.etq{font-family:'JetBrains Mono',monospace;font-size:13px;color:#3FD5E8}
+.pad{position:relative;z-index:1;flex:0 0 auto;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:6px solid #3FD5E8;background:#0B1016;box-shadow:0 0 0 3px var(--mask),0 0 14px #3FD5E840}
+.pad::after{content:attr(data-ref);position:absolute;left:24px;top:-17px;font:10px 'JetBrains Mono',monospace;color:#3A5A68;letter-spacing:.06em}
+.pad-hoy{border-color:#8BE9F4;animation:latido 2s ease-out infinite}
+.traza{position:absolute;left:24px;top:0;width:100%;height:26px;display:flex;align-items:flex-start;pointer-events:none}
+.traza i{flex:1;height:4px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--cobre) 0 42%,#8BE9F4 50%,var(--cobre) 58% 100%);background-size:300% 100%;animation:corriente 3.2s linear infinite}
+.traza i.baja{position:relative;margin-top:20px;animation-delay:.5s}
+.traza i:last-child{animation-delay:1s}
+.traza i.baja::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;box-sizing:border-box;border-radius:50%;background:#0B1016;border:3px solid var(--cobre)}
+.traza svg{flex:0 0 10px;width:10px;height:10px;margin-top:12px;overflow:visible}
+.traza path{fill:none;stroke:var(--cobre);stroke-width:4;stroke-linecap:round}
+.js .traza{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .3s)}
+.js .etapa.visible .traza{clip-path:inset(0 0 0 0)}
+@media (max-width:899px){
+  .circuito{grid-template-columns:1fr;gap:32px}
+  .etapa{padding-left:44px}
+  .pad{position:absolute;left:0;top:0}
+  .pad::after,.traza{display:none}
+  .etapa:not(:last-child)::before{content:"";position:absolute;left:10px;top:24px;bottom:-32px;width:4px;background:var(--cobre)}
+}
 .pulso{animation:latido 2s ease-out infinite}
 
 /* Fondo: destello que barre la placa como una onda */
@@ -66,7 +86,6 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .revelar{opacity:1}
   .onda{display:none}
-  .js .pista{transform:none}
   .tarjeta:hover{transform:none}
 }
 </style>
@@ -136,7 +155,7 @@ addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 <div class="foto" style="flex: 0 0 auto; position: relative">
-<img src="/ruben.jpg" alt="Rubén" width="280" height="280" style="width: 280px; height: 280px; border-radius: 50%; object-fit: cover; border: 3px solid #3FD5E8; box-shadow: 0 0 40px #3FD5E840; display: block">
+<img src="/ruben.jpg" alt="Rubén" width="220" height="220" style="width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 2px solid #3FD5E8B3; box-shadow: 0 0 16px #3FD5E81A; display: block">
 </div>
 </section>
 
@@ -153,37 +172,40 @@ addEventListener('DOMContentLoaded',function(){
 <section id="trayectoria" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px">
 <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 14px">01 / trayectoria</p>
 <h2 style="margin: 0 0 48px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Un recorrido en forma de circuito</h2>
-<div class="observar" style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
-<div class="pista" style="position: absolute; top: 11px; left: 12px; right: 12px; height: 2px; background: #1F4A55" aria-hidden="true"></div>
-<div class="revelar" style="--d: 0.20s; position: relative; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8; box-shadow: 0 0 12px #3FD5E880"></div>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">ORIGEN</span>
-<h3 style="margin: 0; font-size: 18px">Estudios de electrónica</h3>
-<p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Electrónica doméstica e industrial. Una afición desde muy pequeño.</p>
+<div class="circuito observar">
+<div class="etapa revelar" style="--d: 0.20s">
+<span class="pad" data-ref="TP1" aria-hidden="true"></span>
+<span class="traza" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg><i class="baja"></i><svg viewBox="0 0 10 10"><path d="M0 10L10 0"/></svg><i></i></span>
+<span class="etq">ORIGEN</span>
+<h3>Estudios de electrónica</h3>
+<p>Electrónica doméstica e industrial. Una afición desde muy pequeño.</p>
 </div>
-<div class="revelar" style="--d: 0.45s; position: relative; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8"></div>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">9 AÑOS</span>
-<h3 style="margin: 0; font-size: 18px">Reparación de audio, vídeo y comunicaciones</h3>
-<p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Antenas terrestres y satélite, emisoras CB y radioaficionado en camiones y autobuses, sondas náuticas y car audio.</p>
+<div class="etapa revelar" style="--d: 0.45s">
+<span class="pad" data-ref="TP2" aria-hidden="true"></span>
+<span class="traza" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg><i class="baja"></i><svg viewBox="0 0 10 10"><path d="M0 10L10 0"/></svg><i></i></span>
+<span class="etq">9 AÑOS</span>
+<h3>Reparación de audio, vídeo y comunicaciones</h3>
+<p>Antenas terrestres y satélite, emisoras CB y radioaficionado en camiones y autobuses, sondas náuticas y car audio.</p>
 </div>
-<div class="revelar" style="--d: 0.70s; position: relative; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8"></div>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">1 AÑO</span>
-<h3 style="margin: 0; font-size: 18px">Venta de material eléctrico</h3>
-<p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Trato cercano con el cliente y conocimiento de producto.</p>
+<div class="etapa revelar" style="--d: 0.70s">
+<span class="pad" data-ref="TP3" aria-hidden="true"></span>
+<span class="traza" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg><i class="baja"></i><svg viewBox="0 0 10 10"><path d="M0 10L10 0"/></svg><i></i></span>
+<span class="etq">1 AÑO</span>
+<h3>Venta de material eléctrico</h3>
+<p>Trato cercano con el cliente y conocimiento de producto.</p>
 </div>
-<div class="revelar" style="--d: 0.95s; position: relative; display: flex; flex-direction: column; gap: 12px">
-<div style="width: 20px; height: 20px; border-radius: 50%; background: #0B1016; border: 2px solid #3FD5E8"></div>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">2005</span>
-<h3 style="margin: 0; font-size: 18px">Mercadona · tienda</h3>
-<p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Mientras, formación en microcontroladores PIC programados en ensamblador.</p>
+<div class="etapa revelar" style="--d: 0.95s">
+<span class="pad" data-ref="TP4" aria-hidden="true"></span>
+<span class="traza" aria-hidden="true"><i></i><svg viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg><i class="baja"></i><svg viewBox="0 0 10 10"><path d="M0 10L10 0"/></svg><i></i></span>
+<span class="etq">2005</span>
+<h3>Mercadona · tienda</h3>
+<p>Mientras, formación en microcontroladores PIC programados en ensamblador.</p>
 </div>
-<div class="revelar" style="--d: 1.20s; position: relative; display: flex; flex-direction: column; gap: 12px">
-<div class="pulso" style="width: 20px; height: 20px; border-radius: 50%; background: #3FD5E8"></div>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">2012 → HOY</span>
-<h3 style="margin: 0; font-size: 18px">Técnico informático</h3>
-<p style="margin: 0; color: #9FB0C0; line-height: 1.55; font-size: 15px">Mantenimiento preventivo, correctivo y evolutivo de los equipos de los centros.</p>
+<div class="etapa revelar" style="--d: 1.20s">
+<span class="pad pad-hoy" data-ref="TP5" aria-hidden="true"></span>
+<span class="etq">2012 → HOY</span>
+<h3>Técnico informático</h3>
+<p>Mantenimiento preventivo, correctivo y evolutivo de los equipos de los centros.</p>
 </div>
 </div>
 </section>
