@@ -72,10 +72,13 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 .pulso{animation:latido 2s ease-out infinite}
 
 /* Fondo: destello que barre la placa como una onda */
-@keyframes barrido{0%{transform:translateX(-70%) skewX(-20deg)}55%,100%{transform:translateX(70%) skewX(-20deg)}}
-.onda{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.onda::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-50%;right:-50%;
-  background:linear-gradient(90deg,transparent 40%,#3FD5E80A 46%,#3FD5E824 50%,#3FD5E80A 54%,transparent 60%);
+/* La capa nunca sale de la pantalla: se mueve el degradado (background-position), no la capa,
+   para que ningún navegador muestre barra de desplazamiento lateral durante el barrido. */
+@keyframes barrido{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+.onda{position:fixed;inset:0;overflow:hidden;contain:paint;pointer-events:none;z-index:0}
+.onda::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 43%,#3FD5E80A 47.5%,#3FD5E824 50%,#3FD5E80A 52.5%,transparent 57%);
+  background-size:300% 100%;background-repeat:no-repeat;
   mix-blend-mode:screen;animation:barrido 10s cubic-bezier(.45,0,.25,1) infinite}
 .fondo > :not(.onda){position:relative;z-index:1}
 
@@ -99,6 +102,28 @@ html:not(.js) .galeria-tabs{display:none}
 /* Tarjetas: se elevan al pasar el ratón */
 .tarjeta{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .tarjeta:hover{transform:translateY(-4px);border-color:#2A4A58 !important;box-shadow:0 12px 32px #00000055}
+
+/* ---- Móvil ---- */
+@media (max-width:640px){
+  header,section,footer{padding-left:20px !important;padding-right:20px !important}
+  header{justify-content:center !important}
+  header nav{justify-content:center}
+  #inicio{padding-top:40px !important;padding-bottom:48px !important;gap:32px !important;text-align:center}
+  #inicio h1{font-size:40px !important}
+  #inicio .entrada p{margin-left:auto !important;margin-right:auto !important;font-size:17px !important}
+  #inicio .entrada > p:first-child{font-size:13px !important}
+  .botones{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
+  .botones a{text-align:center}
+  #inicio .foto img{width:180px !important;height:180px !important}
+  section h2{font-size:30px !important}
+  #enfoque > div{padding:24px !important;gap:20px !important}
+  #enfoque h2{font-size:24px !important}
+  #enfoque p{font-size:16px !important}
+  #proyectos [style*="grid-template-columns"],#homelab [style*="grid-template-columns"]{grid-template-columns:1fr !important}
+  #homelab article,#proyectos article{padding:20px !important}
+  .galeria-pie{flex-wrap:wrap}
+  footer{text-align:center;justify-content:center !important}
+}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -177,7 +202,7 @@ addEventListener('DOMContentLoaded',function(){
 <p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 15px">&gt; electrónica · sistemas · automatización<span class="cursor">_</span></p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -0.02em; max-width: 900px">Hola, soy Rubén.<br><span style="color: #6B7C8C">De los circuitos impresos al software.</span></h1>
 <p style="margin: 32px 0 0; font-size: 20px; line-height: 1.6; color: #B5C2CF; max-width: 680px">Toda una vida dedicada a la electrónica: del taller de reparación a los microcontroladores PIC, y de ahí a la informática. Hoy me gusta automatizar lo que hago a diario y crear mis propias herramientas para ser más ágil.</p>
-<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px">
+<div class="botones" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#proyectos" style="padding: 14px 24px; background: #3FD5E8; color: #061015; font-weight: 600; border-radius: 6px">Ver proyectos</a>
 <a href="#trayectoria" style="padding: 14px 24px; border: 1px solid #2A3A48; color: #E6EDF3; border-radius: 6px">Mi trayectoria</a>
 </div>
