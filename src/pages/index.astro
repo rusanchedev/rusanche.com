@@ -13,6 +13,9 @@
 <style is:global>
 html{scroll-behavior:smooth}
 body{margin:0;background:#0B1016}
+/* Nunca scroll lateral: cualquier animación que asome por la derecha se recorta.
+   "clip" (no "hidden") para no crear un contenedor de scroll ni romper anclas. */
+html,body{overflow-x:clip}
 a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 
 /* ---- Movimiento ---- */
