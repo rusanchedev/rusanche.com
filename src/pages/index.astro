@@ -49,6 +49,14 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
   background:radial-gradient(closest-side,#3FD5E8,transparent);animation:senal 3.5s 1.6s linear infinite;left:-40px}
 .pulso{animation:latido 2s ease-out infinite}
 
+/* Fondo: destello que barre la placa como una onda */
+@keyframes barrido{0%{transform:translateX(-70%) skewX(-20deg)}55%,100%{transform:translateX(70%) skewX(-20deg)}}
+.onda{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.onda::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-50%;right:-50%;
+  background:linear-gradient(90deg,transparent 40%,#3FD5E80A 46%,#3FD5E824 50%,#3FD5E80A 54%,transparent 60%);
+  mix-blend-mode:screen;animation:barrido 10s cubic-bezier(.45,0,.25,1) infinite}
+.fondo > :not(.onda){position:relative;z-index:1}
+
 /* Tarjetas: se elevan al pasar el ratón */
 .tarjeta{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .tarjeta:hover{transform:translateY(-4px);border-color:#2A4A58 !important;box-shadow:0 12px 32px #00000055}
@@ -57,6 +65,7 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .revelar{opacity:1}
+  .onda{display:none}
   .js .pista{transform:none}
   .tarjeta:hover{transform:none}
 }
@@ -100,7 +109,8 @@ addEventListener('DOMContentLoaded',function(){
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #0B1016; color: #E6EDF3; font-family: Inter, system-ui, sans-serif; background-image: radial-gradient(#1A2531 1px, transparent 1px); background-size: 24px 24px">
+<div class="fondo" style="min-height: 100vh; background: #0B1016; color: #E6EDF3; font-family: Inter, system-ui, sans-serif; background-image: radial-gradient(#1A2531 1px, transparent 1px); background-size: 24px 24px">
+<div class="onda" aria-hidden="true"></div>
 
 <header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
 <a href="#inicio" style="display: flex; align-items: center; gap: 12px; color: #E6EDF3">
