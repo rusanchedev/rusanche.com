@@ -23,12 +23,12 @@ astro.config.mjs              site: https://rusanche.com
 
 ## Publicar en GitHub Pages (pendiente)
 
-1. Crear repositorio vacío en GitHub (propuesto: `rusanche78/rusanche.com`).
-2. `git remote add origin https://github.com/rusanche78/rusanche.com.git` y `git push -u origin main`.
+1. Crear repositorio vacío en GitHub (propuesto: `rusanchedev/rusanche.com`).
+2. `git remote add origin https://github.com/rusanchedev/rusanche.com.git` y `git push -u origin main`.
 3. En el repo: Settings → Pages → Source: **GitHub Actions**.
 4. DNS de rusanche.com:
    - 4 registros `A` en `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-   - `CNAME` `www` → `rusanche78.github.io`
+   - `CNAME` `www` → `rusanchedev.github.io`
    - Ojo: si hoy `@` apunta al homelab, deja de hacerlo. Los demás subdominios no se tocan.
 5. En Settings → Pages, marcar **Enforce HTTPS** cuando aparezca disponible.
 
