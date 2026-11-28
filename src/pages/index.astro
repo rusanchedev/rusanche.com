@@ -15,6 +15,32 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#0B1016}
 a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 </style>
+<style>
+/* Árbol de arquitectura del homelab, dibujado como pistas de placa */
+.arbol{margin:0 0 40px;padding:32px;background:#111922;border:1px solid #1F2C38;border-radius:10px;overflow-x:auto}
+.arbol figcaption{margin:0 0 20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6B7C8C;text-transform:uppercase;letter-spacing:.08em}
+.arbol ul{list-style:none;margin:0;padding:0}
+.arbol ul ul{margin-left:14px;padding-left:22px;border-left:2px solid #1F4A55}
+.arbol ul ul > li:last-child{position:relative}
+/* La pista vertical termina en el último hijo, como un "└" */
+.arbol ul ul > li:last-child::after{content:"";position:absolute;left:-24px;top:30px;bottom:0;width:2px;background:#111922}
+.arbol li{position:relative;padding-top:12px}
+.arbol ul ul > li::before{content:"";position:absolute;left:-22px;top:28px;width:16px;height:2px;background:#1F4A55}
+/* Vía (pad) donde la pista se une al nodo */
+.arbol ul ul > li > .nodo::before{content:"";position:absolute;left:-10px;top:50%;width:6px;height:6px;margin-top:-4px;border-radius:50%;border:1px solid #3FD5E8;background:#0B1016}
+.nodo{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 14px;border:1px solid #2A3A48;border-radius:6px;background:#0D141B;font-family:'JetBrains Mono',monospace;font-size:14px;color:#E6EDF3;line-height:1.35}
+.nodo em{font-style:normal;font-size:12px;color:#6B7C8C}
+.nodo-ext{border-style:dashed;color:#9FB0C0}
+.nodo-raiz{border-color:#3FD5E8;box-shadow:0 0 12px #3FD5E840;color:#3FD5E8}
+.nodo-hoja{color:#B5C2CF;font-size:13px}
+@media (max-width:600px){
+  .arbol{padding:20px 16px}
+  .arbol ul ul{margin-left:8px;padding-left:16px}
+  .arbol ul ul > li::before{left:-16px;width:10px}
+  .arbol ul ul > li:last-child::after{left:-18px}
+  .arbol ul ul > li > .nodo::before{display:none}
+}
+</style>
 </head>
 <body>
 <div style="min-height: 100vh; background: #0B1016; color: #E6EDF3; font-family: Inter, system-ui, sans-serif; background-image: radial-gradient(#1A2531 1px, transparent 1px); background-size: 24px 24px">
@@ -114,7 +140,48 @@ a{color:#3FD5E8;text-decoration:none}a:hover{color:#8BE9F4}
 <section id="homelab" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px">
 <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3FD5E8; font-size: 14px">03 / homelab</p>
 <h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Mi casa es mi laboratorio</h2>
-<p style="margin: 0 0 40px; color: #B5C2CF; line-height: 1.65; font-size: 17px; max-width: 720px">Una infraestructura montada y mantenida por mí, que voy ampliando poco a poco. Estas son sus cuatro piezas principales.</p>
+<p style="margin: 0 0 40px; color: #B5C2CF; line-height: 1.65; font-size: 17px; max-width: 720px">Una infraestructura montada y mantenida por mí, que voy ampliando poco a poco. Así está organizada; debajo, el detalle de sus cuatro piezas principales.</p>
+<figure class="arbol" aria-labelledby="arbol-titulo">
+<figcaption id="arbol-titulo">arquitectura</figcaption>
+<ul>
+<li><span class="nodo nodo-ext">Internet</span>
+<ul>
+<li><span class="nodo">OPNsense <em>cortafuegos</em></span>
+<ul>
+<li><span class="nodo nodo-raiz">Proxmox <em>HP ProLiant Gen9 · ZFS</em></span>
+<ul>
+<li><span class="nodo">Nginx Proxy Manager <em>proxy inverso</em></span>
+<ul>
+<li><span class="nodo nodo-hoja">Nextcloud <em>nube privada</em></span></li>
+<li><span class="nodo nodo-hoja">Immich <em>fotos</em></span></li>
+<li><span class="nodo nodo-hoja">Jellyfin <em>multimedia</em></span></li>
+</ul>
+</li>
+<li><span class="nodo">Home Assistant <em>automatización</em></span>
+<ul>
+<li><span class="nodo">Zigbee <em>red mallada</em></span>
+<ul>
+<li><span class="nodo nodo-hoja">Coordinador → routers → sensores y actuadores</span></li>
+</ul>
+</li>
+<li><span class="nodo nodo-hoja">Medidor de consumo eléctrico</span></li>
+<li><span class="nodo nodo-hoja">Avisos por WhatsApp <em>microservicio propio</em></span></li>
+</ul>
+</li>
+<li><span class="nodo">Frigate <em>detección de personas</em></span>
+<ul>
+<li><span class="nodo nodo-hoja">Double-Take + CompreFace <em>reconocimiento facial</em></span></li>
+<li><span class="nodo nodo-hoja">MQTT → Home Assistant</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</figure>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <article style="background: #111922; border: 1px solid #1F2C38; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3FD5E8">virtualización</span>
